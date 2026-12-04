@@ -3,7 +3,8 @@ from datetime import datetime, timedelta
 from flask import Flask, request, jsonify, g, send_from_directory
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
-
+ADMIN_EMAIL = "jeromejesta@gmail.com"
+ADMIN_PASSWORD="admin123"
 DB_PATH = "marketplace.db"
 UPLOAD_FOLDER = "uploads"
 ALLOWED_EXT = {"png","jpg","jpeg","gif","webp"}
@@ -63,8 +64,8 @@ def init_db():
     # Bootstrap the first admin from environment variables, so no admin
     # credentials ever have to live in source code. Set ADMIN_EMAIL and
     # ADMIN_PASSWORD before starting the server (see README notes below).
-    admin_email=(os.environ.get("ADMIN_EMAIL") or "").strip().lower()
-    admin_pw=os.environ.get("ADMIN_PASSWORD") or ""
+    admin_email=(os.environ.get("ADMIN_EMAIL") or "jeromejesta@gmail.com").strip().lower()
+    admin_pw=os.environ.get("ADMIN_PASSWORD") or "admin123"
     if admin_email and admin_pw:
         existing=db.execute("SELECT * FROM users WHERE email=?",(admin_email,)).fetchone()
         if existing:
