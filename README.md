@@ -1,4 +1,4 @@
-n# YourMarket
+Samy Digital Marketing Web Application
 
 A lightweight local-marketplace web app — an Instagram-style feed where users sign up, post items for sale, and buyers can like, save, comment on, and message sellers about listings. Built as a single-page HTML/JS frontend backed by a Flask + SQLite API.
 
